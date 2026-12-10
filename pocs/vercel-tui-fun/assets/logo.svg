@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="150" viewBox="0 0 560 150">
+<rect x="4" y="4" width="552" height="142" rx="18" fill="#14161a" stroke="#8abeb7" stroke-width="3"/>
+<circle cx="30" cy="28" r="6" fill="#cc6666"/><circle cx="50" cy="28" r="6" fill="#f0c674"/><circle cx="70" cy="28" r="6" fill="#b5bd68"/>
+<text x="34" y="96" font-family="Menlo, Consolas, monospace" font-size="46" font-weight="700" fill="#8abeb7">&gt;_ depscope</text>
+<text x="38" y="126" font-family="Menlo, Consolas, monospace" font-size="17" fill="#c5c8c6">what is outdated in your package.json</text>
+<circle cx="478" cy="74" r="30" fill="none" stroke="#f0c674" stroke-width="7"/><line x1="500" y1="96" x2="526" y2="122" stroke="#f0c674" stroke-width="9" stroke-linecap="round"/>
+</svg>

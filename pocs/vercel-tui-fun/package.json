@@ -1,0 +1,21 @@
+{
+  "name": "depscope",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "depscope": "src/main.ts"
+  },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "tui": "0.4.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "7.0.2"
+  }
+}
