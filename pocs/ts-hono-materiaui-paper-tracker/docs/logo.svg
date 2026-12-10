@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2fd0" />
+      <stop offset="1" stop-color="#03053a" />
+    </linearGradient>
+    <radialGradient id="orb" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#e8fff0" />
+      <stop offset="0.35" stop-color="#5ce46c" />
+      <stop offset="1" stop-color="#0b6b2a" />
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="16" fill="url(#win)" stroke="#e8e8f0" stroke-width="5" />
+  <path d="M40 42 h58 l18 18 v62 h-76 z" fill="#fffdf4" stroke="#2a2622" stroke-width="3" />
+  <path d="M98 42 v18 h18" fill="none" stroke="#2a2622" stroke-width="3" />
+  <line x1="52" y1="74" x2="100" y2="74" stroke="#7a7a90" stroke-width="4" />
+  <line x1="52" y1="88" x2="104" y2="88" stroke="#7a7a90" stroke-width="4" />
+  <line x1="52" y1="102" x2="86" y2="102" stroke="#7a7a90" stroke-width="4" />
+  <circle cx="112" cy="112" r="22" fill="url(#orb)" stroke="#e8e8f0" stroke-width="3" />
+</svg>

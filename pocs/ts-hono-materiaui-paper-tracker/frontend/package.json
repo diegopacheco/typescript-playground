@@ -1,0 +1,28 @@
+{
+  "name": "paper-tracker-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./node_modules/vite/bin/vite.js",
+    "build": "bun run typecheck && bun ./node_modules/vite/bin/vite.js build",
+    "preview": "bun ./node_modules/vite/bin/vite.js preview",
+    "typecheck": "tsgo --noEmit",
+    "test": "bun test test",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@bruceblay/materia-ui": "0.1.3",
+    "@tanstack/react-query": "^5.108.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "8.4.2"
+  }
+}

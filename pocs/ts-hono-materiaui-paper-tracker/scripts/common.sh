@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPTS="$ROOT/scripts"
+RUN="$ROOT/.run"
+LOGS="$RUN/logs"
+cd "$ROOT"
+
+mkdir -p "$RUN" "$LOGS"
+
+SERVICES=""
+if [ -f "$SCRIPTS/ports.env" ]; then
+  SERVICES="$(grep -v '^[[:space:]]*#' "$SCRIPTS/ports.env" | grep '=' || true)"
+fi
+
+service_names() {
+  printf "%s\n" "$SERVICES" | sed '/^$/d' | cut -d= -f1
+}
+
+service_port() {
+  printf "%s\n" "$SERVICES" | sed '/^$/d' | awk -F= -v n="$1" '$1==n{print $2; exit}'
+}
+
+service_url() {
+  case "$1" in
+    backend) printf "http://localhost:%s/api\n" "$(service_port "$1")" ;;
+    *) printf "http://localhost:%s\n" "$(service_port "$1")" ;;
+  esac
+}
+
+port_pid() {
+  lsof -ti "tcp:$1" -sTCP:LISTEN 2>/dev/null | head -1 || true
+}
+
+port_up() {
+  [ -n "$(port_pid "$1")" ]
+}
+
+wait_port_up() {
+  local tries
+  tries="${2:-60}"
+  while [ "$tries" -gt 0 ]; do
+    if port_up "$1"; then return 0; fi
+    sleep 1
+    tries=$((tries - 1))
+  done
+  return 1
+}
+
+wait_port_down() {
+  local tries
+  tries="${2:-30}"
+  while [ "$tries" -gt 0 ]; do
+    if ! port_up "$1"; then return 0; fi
+    sleep 1
+    tries=$((tries - 1))
+  done
+  return 1
+}
+
+owned_pid() {
+  if [ -f "$RUN/$1.pid" ] && kill -0 "$(cat "$RUN/$1.pid")" 2>/dev/null; then
+    cat "$RUN/$1.pid"
+  fi
+}
+
+start_bg() {
+  local name dir port
+  name="$1"
+  dir="$2"
+  shift 2
+  if [ -n "$(owned_pid "$name")" ]; then
+    log "$name already running"
+    return 0
+  fi
+  port="$(service_port "$name")"
+  if port_up "$port"; then
+    fail "port $port for $name is used by pid $(port_pid "$port"), which this app did not start; free it or change scripts/ports.env"
+  fi
+  ( cd "$dir" && exec "$@" >"$LOGS/$name.log" 2>&1 ) &
+  echo $! >"$RUN/$name.pid"
+  log "$name started pid $!"
+}
+
+stop_bg() {
+  local name pid port
+  name="$1"
+  pid="$(owned_pid "$name")"
+  if [ -n "$pid" ]; then
+    pkill -TERM -P "$pid" 2>/dev/null || true
+    kill -TERM "$pid" 2>/dev/null || true
+    port="$(service_port "$name")"
+    wait_port_down "$port" 10 || fail "$name pid $pid did not release port $port"
+  fi
+  rm -f "$RUN/$name.pid"
+  log "$name stopped"
+}
+
+open_url() {
+  if command -v open >/dev/null 2>&1; then
+    open "$1"
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$1"
+  else
+    fail "no browser opener found, open $1 manually"
+  fi
+}
+
+require() {
+  command -v "$1" >/dev/null 2>&1 || fail "$1 is required but not installed"
+}
+
+log() {
+  printf "%s\n" "$*"
+}
+
+fail() {
+  printf "ERROR: %s\n" "$*" >&2
+  exit 1
+}

@@ -1,0 +1,139 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.section {
+  margin: 8px 0 0;
+  font-size: 1em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.library {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.filters {
+  display: grid;
+  gap: 12px;
+}
+
+.paper-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.paper-body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+
+.paper-body p {
+  margin: 0;
+}
+
+.meta {
+  opacity: 0.8;
+}
+
+.label {
+  opacity: 0.75;
+  margin-right: 6px;
+}
+
+.builds-on {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.progress .chart {
+  grid-column: 1 / -1;
+}
+
+.mako-dialog-content.reader {
+  width: min(1100px, 96vw);
+  max-width: 96vw;
+  height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .library,
+  .progress {
+    grid-template-columns: 1fr;
+  }
+}

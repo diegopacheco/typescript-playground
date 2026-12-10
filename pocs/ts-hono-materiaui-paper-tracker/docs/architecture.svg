@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap');
+      text { font-family: 'Caveat', cursive; fill: #2a2622; }
+      .t { font-size: 28px; font-weight: 700; }
+      .s { font-size: 21px; }
+      .l { font-size: 19px; fill: #6a5f55; }
+      .box { stroke: #4a4038; stroke-width: 2.2; filter: url(#wobble); }
+      .arrow { stroke: #4a4038; stroke-width: 2.2; fill: none; marker-end: url(#head); filter: url(#wobble); }
+    </style>
+    <filter id="wobble" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="740">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="3.5" />
+    </filter>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4038" />
+    </marker>
+  </defs>
+  <rect width="1200" height="740" fill="#fffdf8" />
+  <rect class="box" x="30" y="60" width="320" height="120" rx="14" fill="#dceeff" />
+  <text class="t" x="190" y="98" text-anchor="middle">Browser</text>
+  <text class="s" x="190" y="128" text-anchor="middle">React 19 + Materia UI</text>
+  <text class="s" x="190" y="152" text-anchor="middle">TanStack Query cache</text>
+  <rect class="box" x="430" y="60" width="320" height="120" rx="14" fill="#fff1c9" />
+  <text class="t" x="590" y="98" text-anchor="middle">Vite dev server</text>
+  <text class="s" x="590" y="128" text-anchor="middle">proxies /api to the backend</text>
+  <rect class="box" x="830" y="60" width="340" height="120" rx="14" fill="#ffd9d9" />
+  <text class="t" x="1000" y="98" text-anchor="middle">Hono 5 on Bun</text>
+  <text class="s" x="1000" y="128" text-anchor="middle">correlation id, JSON logs,</text>
+  <text class="s" x="1000" y="152" text-anchor="middle">one error to HTTP mapping</text>
+  <rect class="box" x="830" y="270" width="340" height="120" rx="14" fill="#dff5e1" />
+  <text class="t" x="1000" y="308" text-anchor="middle">Paper service</text>
+  <text class="s" x="1000" y="338" text-anchor="middle">suggest, filter, status, stats</text>
+  <rect class="box" x="430" y="270" width="320" height="120" rx="14" fill="#efe4ff" />
+  <text class="t" x="590" y="308" text-anchor="middle">Catalog</text>
+  <text class="s" x="590" y="338" text-anchor="middle">12 papers + buildsOn graph</text>
+  <rect class="box" x="430" y="450" width="320" height="120" rx="14" fill="#e6f4f1" />
+  <text class="t" x="590" y="488" text-anchor="middle">Status repository</text>
+  <text class="s" x="590" y="518" text-anchor="middle">in memory: unread,</text>
+  <text class="s" x="590" y="542" text-anchor="middle">reading, read</text>
+  <rect class="box" x="830" y="450" width="340" height="120" rx="14" fill="#fde4f2" />
+  <text class="t" x="1000" y="488" text-anchor="middle">PDF source</text>
+  <text class="s" x="1000" y="518" text-anchor="middle">arXiv fetch + memory cache</text>
+  <rect class="box" x="830" y="610" width="340" height="100" rx="14" fill="#f1efe9" />
+  <text class="t" x="1000" y="648" text-anchor="middle">arxiv.org</text>
+  <text class="s" x="1000" y="678" text-anchor="middle">PDF files</text>
+  <path class="arrow" d="M352,120 L426,120" />
+  <path class="arrow" d="M752,120 L826,120" />
+  <path class="arrow" d="M1000,182 L1000,266" />
+  <path class="arrow" d="M828,320 L754,320" />
+  <path class="arrow" d="M880,392 L752,470" />
+  <path class="arrow" d="M1000,392 L1000,446" />
+  <path class="arrow" d="M1000,572 L1000,606" />
+  <text class="l" x="389" y="206" text-anchor="middle">fetch /api</text>
+  <text class="l" x="389" y="228" text-anchor="middle">X-Correlation-Id</text>
+  <text class="l" x="1012" y="230">routes call the service</text>
+  <text class="l" x="190" y="232" text-anchor="middle">iframe /api/papers/:id/pdf</text>
+  <text class="l" x="190" y="254" text-anchor="middle">opens the PDF reader</text>
+</svg>
